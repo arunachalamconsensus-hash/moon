@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Phases Animation</title>
+
+<style>
+/* Background Sky */
+body{
+    background:#000;
+    margin:0;
+    overflow:hidden;
+}
+
+/* Whole Scene */
+.sky{
+    width:100vw;
+    height:100vh;
+    position:relative;
+}
+
+/* ------- 🌙 MOON SIZE + PHASE ANIMATION ------- */
+.moon{
+    width:150px;
+    height:150px;
+    background:#fffdd6;
+    border-radius:50%;
+    position:absolute;
+    top:30%;
+    left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 35px #fffdd6;
+    animation:moonSize 12s infinite ease-in-out;
+}
+
+/* Moon Shadow for Phases */
+.shadow{
+    width:150px;
+    height:150px;
+    background:#000;
+    border-radius:50%;
+    position:absolute;
+    top:30%;
+    left:50%;
+    transform:translateX(-50%);
+    animation:phase 12s infinite ease-in-out;
+}
+
+/* Moon grows + shrinks like real cycle */
+@keyframes moonSize{
+    0%{ transform:translateX(-50%) scale(0.3);}   /* New moon */
+    25%{ transform:translateX(-50%) scale(0.6);}  /* Waxing */
+    50%{ transform:translateX(-50%) scale(1);}    /* Full moon */
+    75%{ transform:translateX(-50%) scale(0.6);}  /* Waning */
+    100%{ transform:translateX(-50%) scale(0.3);} /* Back to new */
+}
+
+/* Shadow moves to give moon phases */
+@keyframes phase{
+    0%{ transform:translate(-50%,0) translateX(-120px);}
+    25%{ transform:translate(-50%,0) translateX(0px);}
+    50%{ transform:translate(-50%,0) translateX(120px);}
+    75%{ transform:translate(-50%,0) translateX(0px);}
+    100%{ transform:translate(-50%,0) translateX(-120px);}
+}
+
+/* ------------- ✨ TWINKLING STARS ------------- */
+.stars span{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 1.5s infinite alternate;
+}
+
+/* Random star positions */
+.stars span:nth-child(1){ left:10%; top:20%; animation-delay:.3s; }
+.stars span:nth-child(2){ left:25%; top:10%; animation-delay:1.2s; }
+.stars span:nth-child(3){ left:40%; top:18%; animation-delay:.5s; }
+.stars span:nth-child(4){ left:60%; top:15%; animation-delay:.9s; }
+.stars span:nth-child(5){ left:75%; top:25%; animation-delay:.4s; }
+
+.stars span:nth-child(6){ left:15%; top:60%; animation-delay:1.5s; }
+.stars span:nth-child(7){ left:35%; top:70%; animation-delay:.7s; }
+.stars span:nth-child(8){ left:50%; top:55%; animation-delay:1.3s; }
+.stars span:nth-child(9){ left:70%; top:65%; animation-delay:.2s; }
+.stars span:nth-child(10){ left:85%; top:50%; animation-delay:1s; }
+
+/* blinking/twinkle animation */
+@keyframes twinkle{
+    0%{ opacity:.3; transform:scale(0.9);}
+    100%{ opacity:1; transform:scale(1.4);}
+}
+</style>
+</head>
+<body>
+
+<div class="sky">
+
+    <!-- Moon + Shadow -->
+    <div class="moon"></div>
+    <div class="shadow"></div>
+
+    <!-- Star Field -->
+    <div class="stars">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+</div>
+
+</body>
+</html>
